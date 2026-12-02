@@ -1,6 +1,6 @@
 # Mini Production ML System — Telco Customer Churn
 
-BITS Pilani WILP · ML Model Engineering · Graded Assignment-1
+MSc in Data Science and AI. ML Model Engineering · Graded Assignment-1
 
 ## Setup
 
