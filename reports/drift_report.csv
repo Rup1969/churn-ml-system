@@ -1,0 +1,39 @@
+batch,feature,psi,test,pvalue,status
+test split (no drift expected),tenure,0.0058,KS,0.7392,ok
+test split (no drift expected),MonthlyCharges,0.016,KS,0.1055,ok
+test split (no drift expected),TotalCharges,0.0171,KS,0.6379,ok
+test split (no drift expected),gender,0.0015,chi2,0.2617,ok
+test split (no drift expected),Partner,0.0001,chi2,0.8305,ok
+test split (no drift expected),Dependents,0.0009,chi2,0.3984,ok
+test split (no drift expected),PhoneService,0.0009,chi2,0.4144,ok
+test split (no drift expected),MultipleLines,0.0026,chi2,0.3218,ok
+test split (no drift expected),InternetService,0.0024,chi2,0.35,ok
+test split (no drift expected),OnlineSecurity,0.0006,chi2,0.7627,ok
+test split (no drift expected),OnlineBackup,0.0009,chi2,0.6671,ok
+test split (no drift expected),DeviceProtection,0.0006,chi2,0.7599,ok
+test split (no drift expected),TechSupport,0.0043,chi2,0.1599,ok
+test split (no drift expected),StreamingTV,0.005,chi2,0.1144,ok
+test split (no drift expected),StreamingMovies,0.0053,chi2,0.1024,ok
+test split (no drift expected),Contract,0.0003,chi2,0.868,ok
+test split (no drift expected),PaperlessBilling,0.0013,chi2,0.2954,ok
+test split (no drift expected),PaymentMethod,0.0002,chi2,0.9854,ok
+test split (no drift expected),PREDICTED_SCORE,0.0071,KS,0.4468,ok
+simulated drift,tenure,0.3398,KS,0.0,ALERT
+simulated drift,MonthlyCharges,1.3136,KS,0.0,ALERT
+simulated drift,TotalCharges,0.1841,KS,0.0,watch
+simulated drift,gender,0.0015,chi2,0.2617,ok
+simulated drift,Partner,0.0001,chi2,0.8305,ok
+simulated drift,Dependents,0.0009,chi2,0.3984,ok
+simulated drift,PhoneService,0.0009,chi2,0.4144,ok
+simulated drift,MultipleLines,0.0026,chi2,0.3218,ok
+simulated drift,InternetService,0.0024,chi2,0.35,ok
+simulated drift,OnlineSecurity,0.0006,chi2,0.7627,ok
+simulated drift,OnlineBackup,0.0009,chi2,0.6671,ok
+simulated drift,DeviceProtection,0.0006,chi2,0.7599,ok
+simulated drift,TechSupport,0.0043,chi2,0.1599,ok
+simulated drift,StreamingTV,0.005,chi2,0.1144,ok
+simulated drift,StreamingMovies,0.0053,chi2,0.1024,ok
+simulated drift,Contract,0.0843,chi2,0.0,watch
+simulated drift,PaperlessBilling,0.0013,chi2,0.2954,ok
+simulated drift,PaymentMethod,0.0002,chi2,0.9854,ok
+simulated drift,PREDICTED_SCORE,0.12,KS,0.0,watch

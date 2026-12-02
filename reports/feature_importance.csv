@@ -1,0 +1,46 @@
+feature,gain,gain_share
+cat__Contract_Month-to-month,13041.071941375732,0.374
+num__tenure,4428.200120687485,0.127
+cat__OnlineSecurity_No,3116.73984003067,0.089
+num__MonthlyCharges,2788.27916765213,0.08
+num__TotalCharges,1874.327567577362,0.054
+cat__InternetService_Fiber optic,1774.0120618343353,0.051
+cat__TechSupport_No,1670.4892320632935,0.048
+cat__Contract_Two year,1535.2188093662262,0.044
+cat__PaymentMethod_Electronic check,1081.5162081718445,0.031
+cat__PaperlessBilling_No,673.8488240242004,0.019
+cat__OnlineBackup_No,394.2973608970642,0.011
+cat__StreamingMovies_Yes,356.688937664032,0.01
+cat__Contract_One year,347.8090705871582,0.01
+cat__MultipleLines_No,244.29484033584595,0.007
+cat__Dependents_No,232.67044830322266,0.007
+cat__InternetService_DSL,206.03718614578247,0.006
+cat__InternetService_No,156.11306953430176,0.004
+cat__gender_Female,104.9455292224884,0.003
+bin__SeniorCitizen,94.25577902793884,0.003
+cat__MultipleLines_Yes,89.2037296295166,0.003
+cat__PaperlessBilling_Yes,86.4091112613678,0.002
+cat__StreamingMovies_No,82.7347993850708,0.002
+cat__OnlineSecurity_No internet service,78.84630012512207,0.002
+cat__PaymentMethod_Bank transfer (automatic),69.80358171463013,0.002
+cat__PaymentMethod_Mailed check,52.58038926124573,0.002
+cat__Partner_Yes,46.78304958343506,0.001
+cat__StreamingTV_No,40.812689781188965,0.001
+cat__StreamingTV_Yes,36.565579891204834,0.001
+cat__DeviceProtection_No,35.126709938049316,0.001
+cat__gender_Male,29.79796028137207,0.001
+cat__Dependents_Yes,29.60439968109131,0.001
+cat__DeviceProtection_Yes,25.648990154266357,0.001
+cat__PhoneService_No,23.86446976661682,0.001
+cat__Partner_No,20.91128969192505,0.001
+cat__OnlineSecurity_Yes,11.016799926757812,0.0
+cat__OnlineBackup_Yes,10.066699981689453,0.0
+cat__PaymentMethod_Credit card (automatic),7.64670991897583,0.0
+cat__TechSupport_Yes,5.3084001541137695,0.0
+cat__PhoneService_Yes,0.0,0.0
+cat__OnlineBackup_No internet service,0.0,0.0
+cat__MultipleLines_No phone service,0.0,0.0
+cat__TechSupport_No internet service,0.0,0.0
+cat__DeviceProtection_No internet service,0.0,0.0
+cat__StreamingMovies_No internet service,0.0,0.0
+cat__StreamingTV_No internet service,0.0,0.0

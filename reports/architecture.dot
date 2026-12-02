@@ -1,0 +1,63 @@
+// Regenerate: dot -Tpng -Gdpi=200 reports/architecture.dot -o reports/architecture.png
+digraph churn_system {
+  rankdir=TB;
+  newrank=true;
+  fontname="Helvetica"; fontsize=12;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10,
+        fillcolor="#FFFFFF", color="#555555"];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+
+  subgraph cluster_offline {
+    label="OFFLINE  -  training pipeline (src/)"; style="rounded,filled";
+    fillcolor="#EEF3FB"; color="#9DB4DA";
+    raw   [label="Raw CSV\nIBM Telco, 7,043 rows\n(fetch_data.py)", shape=cylinder];
+    split [label="data_pipeline.py\ntype fixes only\nstratified 70/15/15"];
+    train [label="train.py\nfit preprocessor + models\non TRAIN only\nclass_weight = balanced"];
+    tune  [label="Threshold tuning\non VALIDATION only\n(cost FN:FP = 5:1)"];
+    evalt [label="evaluate.py\none-time TEST score\nPR-AUC, Recall@P, cost"];
+    raw -> split -> train -> tune -> evalt;
+  }
+
+  subgraph cluster_art {
+    label="ARTIFACTS  (artifacts/)"; labeljust="r"; style="rounded,filled";
+    fillcolor="#FFF6E5"; color="#E3B868";
+    prim [label="churn_pipeline.joblib\npreprocessor + LightGBM", fillcolor="#FFE9BF"];
+    base [label="baseline_pipeline.joblib\npreprocessor + LogReg"];
+    meta [label="metadata.json\nthresholds, features,\nversion"];
+  }
+
+  subgraph cluster_online {
+    label="ONLINE  -  FastAPI service (serving/)"; style="rounded,filled";
+    fillcolor="#EAF6EC"; color="#8CC59A";
+    client [label="Client\nCRM / batch job", shape=ellipse];
+    val    [label="Pydantic validation\nschemas.py\nbad input -> 422"];
+    score  [label="Primary model\nLightGBM @ 0.32"];
+    fb     [label="Fallback\nLogReg @ 0.37"];
+    err    [label="503\nno model available", fillcolor="#FBE3E3"];
+    resp   [label="Response\nid, probability, 0/1,\nwarnings, model_used"];
+    client -> val [label="POST /predict\n1-1,000 rows"];
+    val -> score;
+    score -> resp [label="ok"];
+    score -> fb [label="error", color="#C0392B", fontcolor="#C0392B"];
+    fb -> resp [label="ok"];
+    fb -> err [label="error", color="#C0392B", fontcolor="#C0392B"];
+  }
+
+  subgraph cluster_mon {
+    label="MONITORING  (benchmark.py, drift.py)"; style="rounded,filled";
+    fillcolor="#F3ECF8"; color="#B79BD1";
+    logs  [label="Request logs\nlatency p50/p95/p99,\nerror & fallback rate"];
+    drift [label="Drift checks vs train\nPSI, KS, chi-square,\nscore PSI"];
+    retr  [label="Alert -> investigate\n-> retrain", shape=octagon, fillcolor="#E8DAF3"];
+    logs -> retr; drift -> retr;
+  }
+
+  evalt -> prim [label="export", style=dashed];
+  evalt -> base [style=dashed];
+  evalt -> meta [style=dashed];
+  prim -> score [label="load once\nat startup", style=dashed];
+  base -> fb [style=dashed];
+  resp -> logs [style=dotted];
+  resp -> drift [style=dotted];
+  retr -> raw [label="new labelled data", style=dotted, constraint=false];
+}

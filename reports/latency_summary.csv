@@ -1,0 +1,5 @@
+scenario,requests,records_per_request,p50_ms,p95_ms,p99_ms,mean_ms,records_per_sec
+"single record, sequential",500,1,23.28,30.18,37.34,23.98,41.7
+"single record, 4 concurrent clients",500,1,99.5,135.51,184.16,99.52,39.8
+batch of 100,30,100,46.23,56.47,59.21,45.23,2210.7
+batch of 1000,30,1000,180.49,280.87,302.42,195.16,5124.0
