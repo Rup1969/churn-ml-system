@@ -59,6 +59,21 @@ python serving/benchmark.py      # p50/p95/p99 latency + throughput -> reports/
 python src/drift.py              # PSI / KS drift report -> reports/drift_report.csv
 ```
 
+## Run with Docker (optional)
+
+```bash
+docker build -t churn-api .
+docker run -d -p 8000:8000 --name churn-api churn-api
+curl http://127.0.0.1:8000/health
+curl -X POST http://127.0.0.1:8000/predict \
+     -H "Content-Type: application/json" -d @examples/sample_request.json
+docker stop churn-api && docker rm churn-api
+```
+
+The image (python:3.13-slim) contains only `serving/`, `artifacts/` and the pinned
+requirements; training code, data and tests are excluded via `.dockerignore`.
+Tested with Docker Desktop on Windows.
+
 ## Tests
 
 ```bash
